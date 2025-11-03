@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Personaliza tu estilo - Promoción de Souvenirs</title>
+    <link rel="stylesheet" href="templatemo-prism-flux.css">
+    <!-- Pequeños overrides para adaptar layout (no rompen estilos originales) -->
+    <style>
+      html { scroll-behavior: smooth; }
+      /* Reservar espacio para header fijo */
+      body { padding-top: 85px; }
+
+      /* Hero adjustments: mantengo el carrusel original amplio pero lo centro y dejo el texto en la esquina superior derecha */
+      .hero { padding-top: 20px; padding-bottom: 60px; min-height: 620px; }
+      .carousel-container { margin: 0 auto; max-width: 1400px; height: 650px; }
+
+      /* Forzar que las imágenes del carrusel tengan la misma proporción y no se deformen */
+      .carousel-item .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        border-radius: 10px;
+      }
+
+      /* Hero text (botón) en esquina superior derecha, con z-index alto para que no se oculte */
+      .hero-text {
+        position: absolute;
+        top: 110px;          /* se ajusta visualmente debajo del header */
+        right: 40px;
+        width: 320px;
+        z-index: 1200;
+        background: rgba(0,0,0,0.55);
+        padding: 18px;
+        border-radius: 12px;
+        color: #fff;
+        text-align: center;
+      }
+      .hero-text h1 { font-size: 22px; margin-bottom: 8px; }
+      .hero-text p { font-size: 14px; margin-bottom: 12px; color: var(--text-secondary); }
+
+      .btn-registrate {
+        display:inline-block;
+        background: linear-gradient(135deg,var(--accent-purple),var(--accent-blue));
+        color:#fff;
+        padding:10px 18px;
+        border-radius: 28px;
+        text-decoration:none;
+        font-weight:700;
+        box-shadow:0 6px 18px rgba(0,0,0,0.45);
+      }
+
+      /* Aseguro que el header muestre el logo Sublitec en vez del prisma si reemplazaste la parte del logo */
+      .logo img { height:46px; display:block; }
+
+      /* pequeña corrección para indicadores en pantallas pequeñas */
+      @media (max-width:1024px){
+        .hero-text { position: static; margin: 18px auto 0 auto; width: calc(100% - 48px); }
+        body { padding-top: 80px; }
+      }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-prism">
+                <div class="prism-face"></div>
+                <div class="prism-face"></div>
+                <div class="prism-face"></div>
+            </div>
+            <div style="color: var(--accent-purple); font-size: 18px; text-transform: uppercase; letter-spacing: 3px;">Cargando...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="#home" class="logo">
+                <!-- Reemplaza el logo prism por tu logo Sublitec (archivo images/Sublitec.jpg) -->
+                <img src="images/Sublitec.jpg" alt="Logo Sublitec">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Inicio</a></li>
+                <li><a href="#about" class="nav-link">Evento</a></li>
+                <li><a href="#stats" class="nav-link">Datos</a></li>
+                <li><a href="#skills" class="nav-link">Productos</a></li>
+                <li><a href="#contact" class="nav-link">Contacto</a></li>
+            </ul>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with 3D Carousel -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+          <h1>🎨 Personaliza tu estilo</h1>
+          <p>Entrada $50 redimibles en artículos. Carrera 4 #16-60</p>
+          <a href="#contact" class="btn-registrate">Regístrate ahora</a>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <!-- Carousel items generados por JavaScript (con tus imágenes) -->
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn" aria-label="Anterior">‹</button>
+                <button class="carousel-btn" id="nextBtn" aria-label="Siguiente">›</button>
+            </div>
+            
+            <div class="carousel-indicators" id="indicators">
+                <!-- Indicadores generados por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Información del Evento -->
+    <section class="philosophy-section" id="about">
+        <div class="philosophy-container">
+            <div class="prism-line"></div>
+            <h2 class="philosophy-headline">Un evento para expresar tu estilo</h2>
+            <p class="philosophy-subheading">
+                Feria "Personaliza tu estilo" — souvenirs personalizados: termos, cojines, sacos, agendas, cuadros, mugs y camisetas.
+            </p>
+
+            <div class="philosophy-pillars">
+                <div class="pillar">
+                    <div class="pillar-icon">📍</div>
+                    <h3 class="pillar-title">Dirección</h3>
+                    <p class="pillar-description">Carrera 4 #16-60, Cartago</p>
+                </div>
+                
+                <div class="pillar">
+                    <div class="pillar-icon">📅</div>
+                    <h3 class="pillar-title">Fecha</h3>
+                    <p class="pillar-description">09-10-2025</p>
+                </div>
+
+                <div class="pillar">
+                    <div class="pillar-icon">🎟️</div>
+                    <h3 class="pillar-title">Entrada</h3>
+                    <p class="pillar-description">$50 redimibles en artículos</p>
+                </div>
+            </div>
+
+            <div class="philosophy-particles" id="particles"></div>
+        </div>
+    </section>
+
+    <!-- Stats (mantengo estructura original) -->
+    <section class="stats-section" id="stats">
+      <div class="section-header">
+        <h2 class="section-title">Datos del Evento</h2>
+        <p class="section-subtitle">Estadísticas y números destacados</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🎁</div>
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">Entradas Disponibles</div>
+            <p class="stat-description">Entradas limitadas, redimibles durante el evento.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🛍️</div>
+            <div class="stat-number" data-target="7">0</div>
+            <div class="stat-label">Categorías</div>
+            <p class="stat-description">Termos, cojines, sacos, agendas, cuadros, mugs y camisetas.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📣</div>
+            <div class="stat-number" data-target="1">0</div>
+            <div class="stat-label">Evento</div>
+            <p class="stat-description">Promoción presencial y presencia en redes sociales.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📸</div>
+            <div class="stat-number" data-target="1">0</div>
+            <div class="stat-label">Instagram</div>
+            <p class="stat-description">Síguenos: @subli.tec.cartago01</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products/Skills simplified (mantengo original para compatibilidad) -->
+    <section class="skills-section" id="skills">
+      <div class="skills-container">
+        <div class="section-header">
+          <h2 class="section-title">Nuestros Productos</h2>
+          <p class="section-subtitle">Categorías disponibles</p>
+        </div>
+        <div class="skill-categories">
+            <div class="category-tab active" data-category="all">Todos</div>
+            <div class="category-tab" data-category="souvenirs">Souvenirs</div>
+        </div>
+        <div class="skills-hexagon-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <h2 class="section-title">Contacto / Registro</h2>
+            <p class="section-subtitle">Completa el formulario — envío simulado</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <a href="https://maps.google.com/?q=Carrera+4+16-60+Cartago+Colombia" target="_blank" class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h4>Ubicación</h4>
+                        <p>Carrera 4 #16-60, Cartago</p>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/subli.tec.cartago01/" target="_blank" class="info-item">
+                    <div class="info-icon">📸</div>
+                    <div class="info-text">
+                        <h4>Instagram</h4>
+                        <p>@subli.tec.cartago01</p>
+                    </div>
+                </a>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-group"><label for="name">Nombre</label><input type="text" id="name" name="name" required></div>
+                <div class="form-group"><label for="email">Correo</label><input type="email" id="email" name="email" required></div>
+                <div class="form-group"><label for="message">Mensaje / Interés</label><textarea id="message" name="message" required></textarea></div>
+                <button type="submit" class="submit-btn">Enviar (simulado)</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/Sublitec.jpg" alt="Sublitec" style="height:44px;">
+          </div>
+          <p class="footer-description">Personaliza tu estilo — souvenirs únicos y personalizados.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/subli.tec.cartago01/" target="_blank" class="social-icon">ig</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Info</h4>
+          <div class="footer-links"><a href="#about">Sobre</a><a href="#contact">Contacto</a></div>
+        </div>
+        <div class="footer-section">
+          <h4>Servicios</h4>
+          <div class="footer-links"><a href="#">Sublimación</a><a href="#">Impresión</a></div>
+        </div>
+        <div class="footer-section">
+          <h4>Redes</h4>
+          <div class="footer-links"><a href="https://www.instagram.com/subli.tec.cartago01/" target="_blank">Instagram</a></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">© 2025 Personaliza tu estilo</div>
+        <div class="footer-credits">Basado en TemplateMo</div>
+      </div>
+    </footer>
+
+<script src="templatemo-prism-scripts.js"></script>
+</body>
+</html>
